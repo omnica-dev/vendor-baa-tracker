@@ -26,3 +26,11 @@ Placeholder pattern: `https://omnica-vendor-baa-tracker.vercel.app`
 - Static demo only: demo/sample data, simulated sending/payments where labeled. Do not enter real customer, patient, or payment data.
 - `.vercelignore` keeps tests/docs/tooling out of the deployment upload.
 - Contact: asearerdev@gmail.com
+
+## React app (recommended production build)
+
+To deploy the React build instead of the static fallback: Root Directory `react`,
+Framework Preset **Vite**, Build Command `npm run build`, Output Directory `dist`.
+No environment variables required for the demo. Keep the static root deployment
+as fallback until the React preview is verified. Production gates:
+`docs/PRODUCTION-CHECKLIST.md`.

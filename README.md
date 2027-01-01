@@ -3,7 +3,7 @@
 ![Preview](docs/preview.svg)
 
 > Part of **Omnica** by Alonza Searer — *omni: we can build anything.*
-> Department: **OmniSafe** · Status: **Prototype** · Visibility: **public**
+> Department: **OmniSafe** · Status: **Prototype — React production-polish build** · Visibility: **public**
 
 Vendor and BAA expiry tracking prototype for compliance-minded operators. Compliance-ready tooling; no certification is claimed.
 
@@ -13,9 +13,17 @@ Vendor and BAA expiry tracking prototype for compliance-minded operators. Compli
 
 ## Features
 
-- Vendor registry with BAA status
-- Expiry tracking and reminders concept
-- Offline single-file MVP
+- Vendor CRUD with BAA status and effective-expiry tracking (signed-but-expired = expired, PHI-without-BAA red flags)
+- Risk tiers + computed risk score with reasons
+- Document checklist (link-out to your storage only) + security questionnaire
+- Renewal reminders at 90/60/30/7 days (simulated sending, labeled), alerts, dashboard
+- Search/filter, CSV import/export, audit log + export, localStorage
+- React + Vite app in `react/`; static single-file fallback at repo root
+- Accessible, responsive, SEO/meta; auth-ready (accounts connect with backend)
+
+Pricing: **14-day pilot, then $49/mo/location.** Contact: asearerdev@gmail.com.
+Honest compliance wording: a tracking aid only — not legal advice, and no
+HIPAA certification is claimed.
 
 ## Status & honest labels
 
@@ -34,7 +42,12 @@ HTML/CSS/JavaScript (offline MVP)
 
 ## Quick start
 
-Open `index.html` in a browser.
+Open `index.html` in a browser (static fallback), or run the React app:
+
+```bash
+cd react && npm install && npm run dev
+npm test && npm run build
+```
 
 ## Usage
 
@@ -53,6 +66,8 @@ where the original package README was preserved).
 - `README.md` — this file
 - `docs/STATUS.md` — status and honest-label notes
 - `LICENSE-GUIDANCE.md` — license choice still needed (see below)
+
+See `docs/PRODUCTION-CHECKLIST.md` for paid-production gates (backend/auth, document storage, email, Stripe, counsel).
 
 ## Roadmap
 
