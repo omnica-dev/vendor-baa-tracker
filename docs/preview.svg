@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#0E4D2E"/>
+<circle cx="1150" cy="60" r="220" fill="none" stroke="#E39A2D" stroke-width="3" opacity="0.5"/>
+<circle cx="1150" cy="60" r="150" fill="none" stroke="#F5EEDC" stroke-width="2" opacity="0.35"/>
+<rect x="40" y="36" width="1200" height="648" rx="22" fill="#123524" stroke="#F5EEDC" stroke-opacity="0.25"/>
+<rect x="40" y="36" width="1200" height="64" rx="22" fill="#0A3A22"/>
+<circle cx="84" cy="68" r="10" fill="#E4572E"/><circle cx="118" cy="68" r="10" fill="#E39A2D"/><circle cx="152" cy="68" r="10" fill="#7FB069"/>
+<rect x="200" y="48" width="760" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.10"/>
+<text x="228" y="75" font-family="Segoe UI,Arial,sans-serif" font-size="21" fill="#F5EEDC">github.com/omnica-dev/vendor-baa-tracker</text>
+<text x="1010" y="75" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="bold" fill="#E39A2D">PREVIEW</text>
+<text x="90" y="160" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="bold" letter-spacing="4" fill="#E39A2D">OMNICA · OMNISAFE</text>
+<text x="90" y="232" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="bold" fill="#FFFFFF">Vendor &amp; BAA Tracker</text>
+<text x="90" y="300" font-family="Segoe UI,Arial,sans-serif" font-size="30" fill="#F5EEDC">Vendor and BAA expiry tracking prototype for compliance-minded</text><text x="90" y="342" font-family="Segoe UI,Arial,sans-serif" font-size="30" fill="#F5EEDC">operators. Compliance-ready tooling; no certification is</text><text x="90" y="384" font-family="Segoe UI,Arial,sans-serif" font-size="30" fill="#F5EEDC">claimed.</text>
+<rect x="90" y="470" width="340" height="130" rx="16" fill="#FFFFFF" fill-opacity="0.08" stroke="#f4f6f8" stroke-opacity="0.6"/><text x="114" y="512" font-family="Segoe UI,Arial,sans-serif" font-size="22" fill="#F5EEDC">Vendor registry with BAA</text><text x="114" y="542" font-family="Segoe UI,Arial,sans-serif" font-size="22" fill="#F5EEDC">status</text><rect x="460" y="470" width="340" height="130" rx="16" fill="#FFFFFF" fill-opacity="0.08" stroke="#f4f6f8" stroke-opacity="0.6"/><text x="484" y="512" font-family="Segoe UI,Arial,sans-serif" font-size="22" fill="#F5EEDC">Expiry tracking and reminders</text><text x="484" y="542" font-family="Segoe UI,Arial,sans-serif" font-size="22" fill="#F5EEDC">concept</text><rect x="830" y="470" width="340" height="130" rx="16" fill="#FFFFFF" fill-opacity="0.08" stroke="#f4f6f8" stroke-opacity="0.6"/><text x="854" y="512" font-family="Segoe UI,Arial,sans-serif" font-size="22" fill="#F5EEDC">Offline single-file MVP</text>
+<rect x="90" y="632" width="430" height="6" fill="#f4f6f8"/>
+<text x="90" y="668" font-family="Segoe UI,Arial,sans-serif" font-size="21" fill="#F5EEDC">Status: Prototype · public · HTML/CSS/JavaScript (offline MVP)</text>
+<text x="1190" y="668" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="21" fill="#E39A2D">omni: we can build anything</text>
+</svg>
