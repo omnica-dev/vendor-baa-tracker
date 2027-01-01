@@ -1,0 +1,26 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+*secret*
+# Dependencies / build
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+target/
+dist/
+build/
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Local data
+*.sqlite
+*.db
+*.log

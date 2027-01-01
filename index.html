@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendor &amp; BAA Compliance Tracker — OmniSafe by Omnica</title>
+<meta name="description" content="Track vendors, BAA status, renewals and security questionnaires. Tracks paperwork status — does not certify compliance. No sensitive documents stored.">
+<style>
+:root{--bg:#f4f6f8;--surface:#fff;--ink:#16202a;--muted:#5a6b7a;--line:#d8e0e7;--brand:#0b5cad;--brand-ink:#fff;
+--ok:#12703c;--ok-bg:#e3f4e9;--bad:#b3261e;--bad-bg:#fbe7e5;--warn:#8a5a00;--warn-bg:#fdf0d5;--phi:#5b3ea8;--phi-bg:#ece6fa}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:#0d2b45;color:#fff;padding:1.1rem 1rem}.wrap{max-width:1080px;margin:0 auto;padding:0 1rem}
+header .wrap{padding:0}h1{margin:.1rem 0;font-size:1.45rem}header p{margin:.2rem 0;color:#c8d9e8;max-width:70ch}
+main{padding:1rem 0 3rem}section{margin:1.4rem 0}h2{font-size:1.15rem;margin:.2rem 0 .7rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem}
+.notice{background:var(--warn-bg);border:1px solid #e6cf9a;border-radius:10px;padding:.7rem 1rem;margin:1rem 0}
+.bad-notice{background:var(--bad-bg);border-color:#eab3af}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.7rem}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem}
+.stat strong{font-size:1.7rem;display:block}.stat span{color:var(--muted);font-size:.85rem}
+.stat.alert-card{border-color:var(--bad);background:var(--bad-bg)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.bar-row{display:grid;grid-template-columns:150px 1fr 2rem;align-items:center;gap:.6rem;margin:.35rem 0;font-size:.9rem}
+.bar{background:var(--bg);border:1px solid var(--line);border-radius:99px;height:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand)}
+.badge{display:inline-block;padding:.08rem .55rem;border-radius:99px;font-size:.78rem;font-weight:600;border:1px solid var(--line);background:var(--bg)}
+.badge.ok{background:var(--ok-bg);color:var(--ok);border-color:#a9d8bc}.badge.bad{background:var(--bad-bg);color:var(--bad);border-color:#eab3af}
+.badge.neutral{color:var(--muted)}.badge.phi{background:var(--phi-bg);color:var(--phi);border-color:#c9bdf0}
+.vendor{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem;margin:.7rem 0}
+.vendor.redflag{border-left:6px solid var(--bad)}
+.vendor-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}.vendor h3{margin:0}
+.muted{color:var(--muted)}.small{font-size:.88rem}.ok-text{color:var(--ok)}.bad-text{color:var(--bad);font-weight:600}.warn-text{color:var(--warn);font-weight:600}
+button,.btn{background:var(--brand);color:var(--brand-ink);border:1px solid var(--brand);border-radius:9px;padding:.5rem 1rem;font:inherit;cursor:pointer}
+button:hover,.btn:hover{filter:brightness(1.1)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7db8ea;outline-offset:2px}
+button.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+button.danger-ghost{background:var(--surface);color:var(--bad);border-color:#eab3af}
+button.active{background:#0d2b45;border-color:#0d2b45}
+.linklike{background:none;border:none;color:var(--brand);padding:0;text-decoration:underline}
+.toolbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:end;margin:.7rem 0}
+.toolbar .grow{flex:1;min-width:180px}
+label{font-weight:600;font-size:.9rem;display:block;margin-bottom:.25rem}
+input,select,textarea{width:100%;padding:.55rem .7rem;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff;color:var(--ink)}
+.check{display:flex;gap:.5rem;align-items:flex-start;font-weight:400;margin:.4rem 0}.check input{width:auto;margin-top:.25rem}
+.flag-list,.alert-list{margin:.3rem 0;padding-left:1.2rem}.alert{margin:.35rem 0}
+.alert.critical{color:var(--bad)}.alert.high{color:var(--warn)}
+.empty{border:2px dashed var(--line);border-radius:12px;padding:1.6rem;text-align:center;background:var(--surface)}
+dialog{border:1px solid var(--line);border-radius:14px;padding:0;max-width:720px;width:calc(100% - 2rem);max-height:92vh}
+dialog::backdrop{background:rgba(10,25,40,.55)}
+dialog form{padding:1.2rem;overflow:auto;max-height:92vh}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}@media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+.field-error{color:var(--bad);font-size:.85rem;margin:.2rem 0 0;min-height:0}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:1rem 0}legend{font-weight:700;padding:0 .4rem}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%) translateY(200%);background:#0d2b45;color:#fff;
+padding:.7rem 1.1rem;border-radius:10px;transition:transform .25s;max-width:92vw;z-index:50}
+.toast.show{transform:translateX(-50%)}.toast.error{background:var(--bad)}
+footer{color:var(--muted);font-size:.88rem;padding:1.5rem 0}
+.row-actions{display:flex;gap:.5rem;margin-top:.6rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="small" style="color:#8fc1ee;font-weight:700;letter-spacing:.06em">OMNISAFE · OMNICA</p>
+<h1>Vendor &amp; BAA Compliance Tracker</h1>
+<p>One registry for every vendor that touches your practice: who touches PHI, whether a signed BAA is on file,
+when contracts renew, and what paperwork is still missing — with 30/60/90-day expiry alerts and a full audit trail.</p>
+<p><strong>Honest scope:</strong> this tool <em>tracks</em> compliance paperwork. It does not certify HIPAA compliance,
+and it never stores your signed documents — document fields are links to your own secure storage.</p>
+</div></header>
+
+<main class="wrap">
+<div id="demoBanner" class="notice" role="note"><strong>Demo data:</strong> the vendors below are fictional examples
+(labeled “DEMO”) so you can explore safely. Delete them or use “Clear all” before entering real vendors.</div>
+
+<section aria-labelledby="dashH">
+<h2 id="dashH">Dashboard</h2>
+<div class="stats">
+<div class="stat"><strong id="statTotal">0</strong><span>Total vendors</span></div>
+<div class="stat"><strong id="statPhi">0</strong><span>Touch PHI</span></div>
+<div class="stat"><strong id="statSigned">0</strong><span>BAA signed</span></div>
+<div class="stat"><strong id="statPending">0</strong><span>BAA pending / expired</span></div>
+<div class="stat"><strong id="statExpiring">0</strong><span>Expiring ≤ 90 days (incl. overdue)</span></div>
+<div class="stat" id="redFlagCard"><strong id="statRed">0</strong><span>⚠ PHI vendors without signed BAA</span></div>
+</div>
+<div class="grid2" style="margin-top:.7rem">
+<div class="card"><h2>⚠ Red-flag view</h2><div id="redFlags"></div></div>
+<div class="card"><h2>Vendors by BAA status</h2><div id="statusBreakdown"></div></div>
+</div>
+</section>
+
+<section aria-labelledby="alertH">
+<h2 id="alertH">Expiry &amp; gap alerts (<span id="alertCount">0</span>)</h2>
+<div class="card" id="alertList"></div>
+</section>
+
+<section id="vendorsSection" aria-labelledby="vendH">
+<h2 id="vendH">Vendor registry</h2>
+<div class="toolbar" role="group" aria-label="Quick views">
+<button type="button" data-view="all" class="active" aria-pressed="true">All vendors</button>
+<button type="button" data-view="redflags" aria-pressed="false">⚠ Red flags only</button>
+<button type="button" data-view="expiring" aria-pressed="false">Expiring ≤ 90 days</button>
+</div>
+<div class="toolbar">
+<div class="grow"><label for="search">Search</label><input id="search" type="search" placeholder="Name, category, contact…"></div>
+<div><label for="statusFilter">BAA status</label><select id="statusFilter">
+<option value="all">All statuses</option><option value="signed">Signed</option><option value="pending">Pending</option>
+<option value="not_required">Not required</option><option value="expired">Expired</option></select></div>
+<div><label for="phiFilter">PHI</label><select id="phiFilter">
+<option value="all">All</option><option value="phi">Touches PHI</option><option value="nophi">No PHI</option></select></div>
+<button type="button" id="addVendor">+ Add vendor</button>
+</div>
+<p class="muted small" id="vendorCount" aria-live="polite"></p>
+<div id="vendorList"></div>
+</section>
+
+<section aria-labelledby="dataH">
+<h2 id="dataH">Import / export &amp; data controls</h2>
+<div class="card">
+<p class="small">Your registry lives only in this browser (localStorage). Export a CSV regularly as your backup —
+and store that CSV securely, because it lists which of your vendors touch PHI. Import accepts the same CSV format
+(export first to get the template). Document columns are links only; never paste document contents.</p>
+<div class="toolbar">
+<button type="button" id="exportCsv">Export vendors CSV</button>
+<button type="button" id="exportAudit" class="ghost">Export audit trail CSV</button>
+<div><label for="importMode">Import mode</label><select id="importMode">
+<option value="append">Append to current</option><option value="replace">Replace current</option></select></div>
+<div><label for="importFile">Import vendors CSV</label><input id="importFile" type="file" accept=".csv,text/csv"></div>
+</div>
+<div id="importReport" aria-live="polite"></div>
+<div class="toolbar">
+<button type="button" id="resetDemo" class="ghost">Reset to demo data</button>
+<button type="button" id="clearAll" class="danger-ghost">Clear all vendors</button>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="auditH">
+<h2 id="auditH">Audit trail</h2>
+<p class="muted small">Every create, update, delete, import, export and reset in this browser is recorded here
+(most recent 100 shown; export for the full trail). This is a local change log, not a tamper-proof record.</p>
+<div class="card" id="auditList"></div>
+</section>
+</main>
+
+<footer class="wrap">Vendor &amp; BAA Compliance Tracker · OmniSafe, an Omnica department ·
+Tracks paperwork status only — not legal advice and not a compliance certification. Confirm BAA requirements
+with your compliance advisor or attorney.</footer>
+
+<dialog id="vendorDialog" aria-labelledby="formTitle">
+<form id="vendorForm" novalidate>
+<h2 id="formTitle">Add vendor</h2>
+<div id="formErrors" class="notice bad-notice" style="display:none" role="alert"></div>
+<div class="form-grid">
+<div class="field"><label for="f_name">Vendor name *</label><input id="f_name" required autocomplete="off"><p class="field-error" id="err_name"></p></div>
+<div class="field"><label for="f_category">Category</label><input id="f_category" placeholder="EHR, billing, telehealth video, MSP…" autocomplete="off"></div>
+<div class="field"><label for="f_contactName">Contact name</label><input id="f_contactName" autocomplete="off"></div>
+<div class="field"><label for="f_contactEmail">Contact email</label><input id="f_contactEmail" type="email" autocomplete="off"><p class="field-error" id="err_contactEmail"></p></div>
+<div class="field"><label for="f_baaStatus">BAA status *</label><select id="f_baaStatus">
+<option value="signed">Signed</option><option value="pending">Pending</option>
+<option value="not_required">Not required (no PHI)</option><option value="expired">Expired</option></select>
+<p class="field-error" id="err_baaStatus"></p></div>
+<div class="field"><label for="f_riskTier">Risk tier *</label><select id="f_riskTier">
+<option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="critical">Critical</option></select>
+<p class="field-error" id="err_riskTier"></p></div>
+<div class="field"><label for="f_baaSignedDate">BAA signed date</label><input id="f_baaSignedDate" type="date"><p class="field-error" id="err_baaSignedDate"></p></div>
+<div class="field"><label for="f_baaExpires">BAA expiry / review date</label><input id="f_baaExpires" type="date"><p class="field-error" id="err_baaExpires"></p></div>
+<div class="field"><label for="f_contractStart">Contract start</label><input id="f_contractStart" type="date"><p class="field-error" id="err_contractStart"></p></div>
+<div class="field"><label for="f_contractEnd">Contract end / renewal</label><input id="f_contractEnd" type="date"><p class="field-error" id="err_contractEnd"></p></div>
+</div>
+<label class="check"><input type="checkbox" id="f_touchesPHI">
+<strong>This vendor creates, receives, maintains, or transmits PHI</strong>&nbsp;(if yes, a signed BAA is expected)</label>
+<div class="field"><label for="f_notes">Notes</label><textarea id="f_notes" rows="2" placeholder="Context only — do not paste PHI or document contents here."></textarea></div>
+
+<fieldset><legend>Security questionnaire checklist</legend><div id="questionnaireFields"></div></fieldset>
+<fieldset><legend>Document checklist — links only</legend>
+<p class="small muted">Paste links to documents in <strong>your own</strong> secure storage (Drive, SharePoint, etc.).
+This app never uploads or stores the documents themselves.</p>
+<div class="form-grid" id="documentFields"></div></fieldset>
+
+<div class="toolbar">
+<button type="submit">Save vendor</button>
+<button type="button" id="cancelForm" class="ghost">Cancel</button>
+</div>
+</form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
